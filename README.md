@@ -8,7 +8,7 @@
 
 ```sh
 python3 -m pip install -r requirements.txt
-./run.sh assembler --source examples/spec.yaml --output output/spec.bin --test
+sh run.sh assembler --source examples/spec.yaml --output output/spec.bin --test
 python3 -m unittest discover -s tests -v
 ```
 
@@ -70,8 +70,8 @@ Windows: `py -3 -m pip install -r requirements.txt`.
 исполнение заканчивается: специальной команды HALT в спецификации нет.
 
 ```sh
-./run.sh assembler --source examples/copy.yaml --output output/copy.bin
-./run.sh interpreter --input output/copy.bin --dump output/copy.xml --start 200 --end 203
+sh run.sh assembler --source examples/copy.yaml --output output/copy.bin
+sh run.sh interpreter --input output/copy.bin --dump output/copy.xml --start 200 --end 203
 ```
 
 Дамп XML включает обе границы диапазона и нулевые ячейки.
@@ -87,8 +87,8 @@ Windows: `py -3 -m pip install -r requirements.txt`.
 `examples/min.yaml` вычисляет min(250,193) и пишет 193 в ячейку 60.
 
 ```sh
-./run.sh assembler --source examples/min.yaml --output output/min.bin
-./run.sh interpreter --input output/min.bin --dump output/min.xml --start 60 --end 60
+sh run.sh assembler --source examples/min.yaml --output output/min.bin
+sh run.sh interpreter --input output/min.bin --dump output/min.xml --start 60 --end 60
 ```
 
 ## Этап 5 — min(x,193) для вектора из 10 элементов
@@ -125,7 +125,7 @@ Windows: `py -3 -m scripts.demo`.
 - `src/interpreter.py`: CLI интерпретатора.
 - `tests/`: тесты каждого этапа и итогового конвейера.
 
-История состоит из пяти Conventional/Scoped Commits:
+Пять этапов оформлены отдельными Conventional/Scoped Commits:
 `feat(parser)`, `feat(codec)`, `feat(vm)`, `feat(alu)`, `feat(examples)`.
 
 ```sh
@@ -143,10 +143,13 @@ B — константа, смещение или адрес в зависимо
 
 ## Публикация
 
-После авторизации `gh auth login` команда `sh publish.sh` создаёт публичный
-репозиторий `flackich/configuration-pr3-21` и отправляет пять коммитов
-по одному, без изменения других репозиториев и без force push.
-На Windows эту команду следует запускать в Git Bash.
+Работа опубликована в открытом репозитории:
+https://github.com/flackich/configuration-pr3-21
+
+Перед пятью этапами есть служебный коммит инициализации репозитория.
+После этапов уточнена документация запуска.
+На Linux и macOS запускайте оболочку через `sh run.sh`,
+на Windows используйте `run.bat`.
 
 Финальная проверка: 15 тестов проходят, четыре байтовых эталона совпадают,
 три итоговых XML-дампа соответствуют ожидаемым векторам.

@@ -23,7 +23,7 @@ class Machine:
         return self.memory.get(address, 0)
 
     def execute(self, instruction) -> None:
-        """Execute LOAD, READ and STORE; MIN is added in stage 4."""
+        """Execute all four operations specified for variant 21."""
         operand = instruction.operand
         if instruction.op == "LOAD":
             self.acc = operand
@@ -32,8 +32,8 @@ class Machine:
         elif instruction.op == "STORE":
             check_address(operand)
             self.memory[operand] = self.acc
-        else:
-            raise ProgramError("MIN ещё не реализован на этапе 3")
+        elif instruction.op == "MIN":
+            self.acc = min(self.acc, self.read(operand))
 
     def run(self, code: bytes) -> None:
         """Execute decoded instructions sequentially until the code ends."""

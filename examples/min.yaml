@@ -1,0 +1,10 @@
+- op: LOAD
+  value: 193
+- op: STORE
+  address: 50
+- op: LOAD
+  value: 250
+- op: MIN
+  address: 50
+- op: STORE
+  address: 60

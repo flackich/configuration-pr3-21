@@ -79,3 +79,14 @@ Windows: `py -3 -m pip install -r requirements.txt`.
 На третьем этапе MIN декодируется, но выполнение ещё вызывает ошибку.
 Все аргументы интерпретатора обязательны; неверные пути, двоичные команды
 и диапазоны обрабатываются сообщением и ненулевым кодом завершения.
+
+## Этап 4 — операция MIN
+
+`MIN address` сравнивает аккумулятор с **содержимым** ячейки address,
+а не с самим адресом. Память второго операнда не меняется.
+`examples/min.yaml` вычисляет min(250,193) и пишет 193 в ячейку 60.
+
+```sh
+./run.sh assembler --source examples/min.yaml --output output/min.bin
+./run.sh interpreter --input output/min.bin --dump output/min.xml --start 60 --end 60
+```

@@ -1,0 +1,8 @@
+- op: LOAD
+  value: 66
+- op: READ
+  offset: 559
+- op: STORE
+  address: 806
+- op: MIN
+  address: 315
